@@ -14,5 +14,6 @@ mvnw
 *.iml
 *.ipr
 
-### .gitattributes ###
+### Ignored files ###
 .gitattributes
+.env

@@ -1,12 +1,36 @@
 services:
   redis:
     image: redis:8.4.0
-    container_name: booking-redis
-    restart: on-failure
+    restart: unless-stopped
     ports:
       - "6379:6379"
     volumes:
       - redis-data:/data
+    networks:
+      - ticket-booking-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  booking-service:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    env_file:
+      - .env
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - ticket-booking-network
 
 volumes:
   redis-data:
+
+networks:
+  ticket-booking-network:
+    external: true

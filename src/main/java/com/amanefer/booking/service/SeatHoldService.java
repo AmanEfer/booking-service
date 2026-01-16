@@ -1,30 +1,27 @@
 package com.amanefer.booking.service;
 
+import com.amanefer.booking.config.BookingProperties;
 import com.amanefer.booking.model.SeatHold;
-import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.convert.DurationUnit;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.Duration;
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class SeatHoldService {
 
     public static final String SEAT_HOLD_KEY = "seat-hold:%s:%d";
 
     //TODO изменить время удержания брони с 20 секунд до 10 минут
-    @Value("${app.seats.hold-ttl}")
-    @DurationUnit(ChronoUnit.SECONDS)
-    private final Duration ttl;
-
+    private final BookingProperties properties;
     private final RedisTemplate<String, SeatHold> redisTemplate;
+
+    public SeatHoldService(BookingProperties properties, RedisTemplate<String, SeatHold> redisTemplate) {
+        this.properties = properties;
+        this.redisTemplate = redisTemplate;
+    }
 
     public boolean holdSeat(UUID eventId, Long seatId, UUID userID) {
         var key = obtainKey(eventId, seatId);
@@ -33,7 +30,7 @@ public class SeatHoldService {
                 .setIfAbsent(
                         key,
                         new SeatHold(userID, Instant.now()),
-                        ttl
+                        properties.holdTtl()
                 );
 
         return Boolean.TRUE.equals(isSuccess);
