@@ -1,4 +1,4 @@
-package com.amanefer.booking.config;
+package com.amanefer.booking.config.props;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
