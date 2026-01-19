@@ -1,8 +1,8 @@
 package com.amanefer.booking.controller;
 
-import com.amanefer.booking.dto.SeatHoldRequest;
-import com.amanefer.booking.dto.SeatHoldResponse;
 import com.amanefer.booking.service.SeatHoldService;
+import com.amanefer.common.booking.SeatHoldRequest;
+import com.amanefer.common.booking.SeatHoldResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
