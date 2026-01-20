@@ -2,6 +2,7 @@ package com.amanefer.booking.service;
 
 import com.amanefer.booking.config.props.BookingProperties;
 import com.amanefer.booking.model.SeatHold;
+import com.amanefer.common.dto.SeatSelectionRequest;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -23,13 +24,13 @@ public class SeatHoldService {
         this.redisTemplate = redisTemplate;
     }
 
-    public boolean holdSeat(UUID eventId, Long seatId, UUID userID) {
-        var key = obtainKey(eventId, seatId);
+    public boolean holdSeat(SeatSelectionRequest request) {
+        var key = obtainKey(request.eventId(), request.seatId());
 
         Boolean isSuccess = redisTemplate.opsForValue()
                 .setIfAbsent(
                         key,
-                        new SeatHold(userID, Instant.now()),
+                        new SeatHold(request.userId(), Instant.now()),
                         properties.holdTtl()
                 );
 
