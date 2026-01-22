@@ -26,13 +26,10 @@ public class SeatHoldService {
 
     public boolean holdSeat(SeatSelectionRequest request) {
         var key = obtainKey(request.eventId(), request.seatId());
+        var value = new SeatHold(request.userId(), Instant.now());
 
         Boolean isSuccess = redisTemplate.opsForValue()
-                .setIfAbsent(
-                        key,
-                        new SeatHold(request.userId(), Instant.now()),
-                        properties.holdTtl()
-                );
+                .setIfAbsent(key, value, properties.holdTtl());
 
         return Boolean.TRUE.equals(isSuccess);
     }
