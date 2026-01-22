@@ -1,8 +1,8 @@
 package com.amanefer.booking.service;
 
 import com.amanefer.booking.config.props.BookingProperties;
+import com.amanefer.booking.dto.SeatSelectionRequest;
 import com.amanefer.booking.model.SeatHold;
-import com.amanefer.common.dto.SeatSelectionRequest;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 

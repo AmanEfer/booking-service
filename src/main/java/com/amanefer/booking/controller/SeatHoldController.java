@@ -1,7 +1,7 @@
 package com.amanefer.booking.controller;
 
+import com.amanefer.booking.dto.SeatSelectionRequest;
 import com.amanefer.booking.service.SeatHoldService;
-import com.amanefer.common.dto.SeatSelectionRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
