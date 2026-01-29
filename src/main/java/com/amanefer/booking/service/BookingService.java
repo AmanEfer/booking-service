@@ -11,7 +11,7 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Service
-public class SeatHoldService {
+public class BookingService {
 
     public static final String SEAT_HOLD_KEY = "seat-hold:%s:%d";
 
@@ -19,7 +19,7 @@ public class SeatHoldService {
     private final BookingProperties properties;
     private final RedisTemplate<String, SeatHold> redisTemplate;
 
-    public SeatHoldService(BookingProperties properties, RedisTemplate<String, SeatHold> redisTemplate) {
+    public BookingService(BookingProperties properties, RedisTemplate<String, SeatHold> redisTemplate) {
         this.properties = properties;
         this.redisTemplate = redisTemplate;
     }
