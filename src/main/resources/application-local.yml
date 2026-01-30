@@ -1,0 +1,6 @@
+spring:
+  artemis:
+    broker-url: tcp://localhost:61616
+    user: ${ARTEMIS_USER}
+    password: ${ARTEMIS_PASSWORD}
+    mode: native

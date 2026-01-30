@@ -3,6 +3,7 @@ package com.amanefer.booking.service;
 import com.amanefer.booking.config.props.BookingProperties;
 import com.amanefer.booking.dto.SeatSelectionRequest;
 import com.amanefer.booking.model.SeatHold;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -10,12 +11,12 @@ import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class BookingService {
 
     public static final String SEAT_HOLD_KEY = "seat-hold:%s:%d";
 
-    //TODO изменить время удержания брони с 20 секунд до 10 минут
     private final BookingProperties properties;
     private final RedisTemplate<String, SeatHold> redisTemplate;
 
@@ -36,6 +37,8 @@ public class BookingService {
 
     public void releaseSeat(UUID eventId, Long seatId) {
         redisTemplate.delete(obtainKey(eventId, seatId));
+
+        log.info("Seat was released: seatId={}",  seatId);
     }
 
     public Optional<SeatHold> getSeat(UUID eventId, Long seatId) {

@@ -10,6 +10,16 @@ spring:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
 
+  artemis:
+    broker-url: tcp://localhost:61616
+    user: ${ARTEMIS_USER:admin}
+    password: ${ARTEMIS_PASSWORD:admin}
+
 app:
   seats:
-    hold-ttl: 20s
+    hold-ttl: 10m
+
+  jms:
+    order-paid-topic: "order.paid.topic"
+    type-mappings:
+      order-paid: "com.amanefer.booking.dto.OrderPaidEvent"
