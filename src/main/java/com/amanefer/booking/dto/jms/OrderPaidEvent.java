@@ -1,4 +1,4 @@
-package com.amanefer.booking.dto;
+package com.amanefer.booking.dto.jms;
 
 import lombok.Builder;
 
@@ -12,5 +12,5 @@ public record OrderPaidEvent(
         UUID eventId,
         Long seatId,
         Instant paidAt
-) {
+) implements EventMessage {
 }

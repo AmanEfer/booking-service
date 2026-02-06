@@ -22,4 +22,4 @@ app:
   jms:
     order-paid-topic: "order.paid.topic"
     type-mappings:
-      order-paid: "com.amanefer.booking.dto.OrderPaidEvent"
+      order-paid: "com.amanefer.booking.dto.jms.EnvelopeEvent"

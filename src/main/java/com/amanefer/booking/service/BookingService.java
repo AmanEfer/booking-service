@@ -26,22 +26,31 @@ public class BookingService {
     }
 
     public boolean holdSeat(SeatSelectionRequest request) {
+        log.info("Received request for hold a seat with: userId={}, eventId={}, seatId={}",
+                request.userId(), request.eventId(), request.seatId());
+
         var key = obtainKey(request.eventId(), request.seatId());
         var value = new SeatHold(request.userId(), Instant.now());
 
         Boolean isSuccess = redisTemplate.opsForValue()
                 .setIfAbsent(key, value, properties.holdTtl());
 
+        log.info("Seat holding is succeeded: {}", isSuccess);
+
         return Boolean.TRUE.equals(isSuccess);
     }
 
     public void releaseSeat(UUID eventId, Long seatId) {
+        log.info("Received request to delete seat with: eventId={}, seatId={}", eventId, seatId);
+
         redisTemplate.delete(obtainKey(eventId, seatId));
 
-        log.info("Seat was released: seatId={}",  seatId);
+        log.info("Seat was released: seatId={}", seatId);
     }
 
     public Optional<SeatHold> getSeat(UUID eventId, Long seatId) {
+        log.info("Received request to get seat with: eventId={}, seatId={}", eventId, seatId);
+
         return Optional.ofNullable(
                 redisTemplate.opsForValue()
                         .get(obtainKey(eventId, seatId))
