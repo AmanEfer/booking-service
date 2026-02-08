@@ -1,6 +1,16 @@
 spring:
-  artemis:
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+messaging:
+  jms:
     broker-url: tcp://localhost:61616
     user: ${ARTEMIS_USER}
     password: ${ARTEMIS_PASSWORD}
-    mode: native
+    type-mappings:
+      order-paid: "com.amanefer.booking.dto.messaging.EnvelopeEvent"
+  kafka:
+    bootstrap-services: localhost:9092
+    group-id: booking-service-group

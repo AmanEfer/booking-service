@@ -1,4 +1,4 @@
-package com.amanefer.booking.dto.jms;
+package com.amanefer.booking.dto.messaging;
 
 public sealed interface EventMessage permits OrderPaidEvent {
 }

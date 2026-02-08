@@ -1,7 +1,7 @@
-package com.amanefer.booking.artemis;
+package com.amanefer.booking.messaging;
 
-import com.amanefer.booking.artemis.handler.EventHandler;
-import com.amanefer.booking.dto.jms.EventMessage;
+import com.amanefer.booking.dto.messaging.EventMessage;
+import com.amanefer.booking.messaging.handler.EventHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
