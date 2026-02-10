@@ -1,6 +1,10 @@
-spring:
-  artemis:
+messaging:
+  jms:
     broker-url: tcp://artemis:61616
-    user: ${ARTEMIS_USER}
-    password: ${ARTEMIS_USER}
-    mode: native
+    user: ${ARTEMIIS_USER}
+    password: ${ARTEMIS_PASSWORD}
+    type-mappings:
+      order-paid: "com.amanefer.booking.dto.messaging.EnvelopeEvent"
+
+  kafka:
+    bootstrap-services: kafka:9092

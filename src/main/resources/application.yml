@@ -10,16 +10,21 @@ spring:
       host: ${SPRING_DATA_REDIS_HOST:localhost}
       port: ${SPRING_DATA_REDIS_PORT:6379}
 
-  artemis:
-    broker-url: tcp://localhost:61616
-    user: ${ARTEMIS_USER:admin}
-    password: ${ARTEMIS_PASSWORD:admin}
+  kafka:
+    consumer:
+      group-id: booking-service-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      auto-offset-reset: earliest
+      properties:
+        spring.json.trusted.packages: com.amanefer.booking.dto.messaging
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.amanefer.booking.dto.messaging.EnvelopeEvent
 
 app:
   seats:
-    hold-ttl: 10m
+    hold-ttl: 30s
 
-  jms:
-    order-paid-topic: "order.paid.topic"
-    type-mappings:
-      order-paid: "com.amanefer.booking.dto.jms.EnvelopeEvent"
+messaging:
+  broker: kafka
+  topic: "order.paid.topic"

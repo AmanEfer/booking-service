@@ -1,4 +1,4 @@
-package com.amanefer.booking.dto.jms;
+package com.amanefer.booking.dto.messaging;
 
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;

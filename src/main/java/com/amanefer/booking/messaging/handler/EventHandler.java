@@ -1,6 +1,6 @@
-package com.amanefer.booking.artemis.handler;
+package com.amanefer.booking.messaging.handler;
 
-import com.amanefer.booking.dto.jms.EventMessage;
+import com.amanefer.booking.dto.messaging.EventMessage;
 
 public interface EventHandler<T extends EventMessage> {
 
