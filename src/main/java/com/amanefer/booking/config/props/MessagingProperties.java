@@ -8,20 +8,6 @@ import java.util.Map;
 public record MessagingProperties(
         String broker,
         String topic,
-        Jms jms,
-        Kafka kafka
+        Map<String, Class<?>> typeMappings
 ) {
-
-    public record Jms(
-            String brokerUrl,
-            String user,
-            String password,
-            Map<String, Class<?>> typeMappings
-    ) {
-    }
-
-    public record Kafka(
-            String bootstrapServices
-    ) {
-    }
 }
