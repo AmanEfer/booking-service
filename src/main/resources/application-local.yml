@@ -13,4 +13,3 @@ messaging:
       order-paid: "com.amanefer.booking.dto.messaging.EnvelopeEvent"
   kafka:
     bootstrap-services: localhost:9092
-    group-id: booking-service-group

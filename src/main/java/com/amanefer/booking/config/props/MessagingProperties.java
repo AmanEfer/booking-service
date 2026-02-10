@@ -21,8 +21,7 @@ public record MessagingProperties(
     }
 
     public record Kafka(
-            String bootstrapServices,
-            String groupId
+            String bootstrapServices
     ) {
     }
 }
